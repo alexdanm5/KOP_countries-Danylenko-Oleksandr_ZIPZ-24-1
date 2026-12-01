@@ -10,7 +10,7 @@ export const useHttp = () => {
 
         try {
             const headers = {
-                'Authorization': 'Bearer rc_live_1e07f9ab4b8348a9a6cc86f3c42da708',
+                'Authorization': 'Bearer rc_live_4c692462f59d4d9f8bc23800f014e7ed',
                 ...customHeaders
             };
             const response = await fetch(url, {method, body, headers});
