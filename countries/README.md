@@ -1,16 +1,82 @@
-# React + Vite
+# Countries Analytics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Інтерактивний багатосторінковий аналітичний дашборд для перегляду, фільтрації, сортування та візуалізації даних про країни світу. Проєкт побудовано на **React**, **Redux Toolkit**, **React Router v7** та **Recharts**.
 
-Currently, two official plugins are available:
+## Основні можливості
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Пошук і фільтрація (Formik + Debounce):**
+  * Пошук країн за назвою із затримкою введення (`useDebounce`, 400 мс) для оптимізації запитів до API.
+  * Фільтрація за членством у міжнародних організаціях (`G20`, `G7`, `EU`, `NATO`, `BRICS`).
+  * Швидке скидання всіх фільтрів до початкового стану.
 
-## React Compiler
+* **Сортування та віджети карток:**
+  * Сортування списку за алфавітом (`A–Z`, `Z–A`) та за площею країни.
+  * Вбудовані віджети на картках: перемикання одиниць площі (`km² / mi²`), перегляд сусідніх країн, індекс Джині (Gini) та переклади назви країни різними мовами.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Багатосторінковість і дрілдаун (React Router v7):**
+  * Головна сторінка (`/`) зі списком країн, панеллю фільтрів та графіком.
+  * Динамічна сторінка деталей (`/country/:name`) із розширеною інформацією про країну, кешуванням завантажених даних та опрацюванням неіснуючих маршрутів.
 
-## Expanding the ESLint configuration
+* **Глобальне керування станом (Redux Toolkit):**
+  * Єдиний `store` зі слайсами `ui`, `filters`, `favorites` та `countries`.
+  * **Обране (Favorites):** додавання та видалення країн з обраного на головній сторінці та на сторінці деталей, а також фільтрація списку за обраним.
+  * **Світла / темна тема:** глобальне перемикання оформлення для всіх сторінок і графіків.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **Інтерактивна візуалізація (Recharts):**
+  * Графік порівняння площі відфільтрованих країн (топ-10).
+  * Перемикання типу графіка (**стовпчиковий ↔ лінійний**) зі збереженням вибору в Redux та автоматичною реакцією на активні фільтри й тему.
+
+## Стек технологій
+
+* **React 18+** & **Vite**
+* **Redux Toolkit** (`@reduxjs/toolkit`, `react-redux`)
+* **React Router v7** (`react-router`)
+* **Formik** — керування контрольованою формою фільтрів
+* **Recharts** — побудова графіків
+* **SCSS (Sass)** — стилізація та підтримка темної теми
+
+## Структура проєкту
+
+```text
+src/
+├── components/
+│   ├── App/                 # Кореневий компонент, Redux Provider та роутинг
+│   ├── AppHeader/           # Панель пошуку, сортування, обраного та зміни теми
+│   ├── Card/                # Картка країни та її внутрішні віджети
+│   ├── CardList/            # Головна сторінка дашборду
+│   ├── CountriesChart/      # Графік Recharts (контейнер + презентаційний компонент)
+│   ├── CountryDetails/      # Сторінка детальної інформації про країну
+│   ├── FormObserver/        # Відстеження введення Formik із useDebounce
+│   └── Searcher/            # Контрольована форма пошуку та фільтрів
+├── hooks/                   # Кастомні хуки (useDebounce, useHttp)
+├── services/                # Сервіс для роботи з REST Countries API
+└── store/                   # Redux store, слайси (ui, filters, favorites, countries) та селектори
+```
+
+## Встановлення та запуск
+
+Переконайтеся, що у вас встановлено **Node.js** (версії 18 або вище).
+
+1. **Клонуйте репозиторій:**
+   ```bash
+   git clone <URL-вашого-репозиторію>
+   cd <назва-папки-проєкту>
+   ```
+
+2. **Встановіть залежності:**
+   ```bash
+   npm install
+   ```
+
+3. **Запустіть сервер розробки:**
+   ```bash
+   npm run dev
+   ```
+
+4. Відкрийте у браузері адресу, вказану в терміналі (за замовчуванням `http://localhost:5173`).
+
+## Доступні скрипти
+
+* `npm run dev` — запуск застосунку в режимі розробки (Vite)
+* `npm run build` — збірка production-версії проєкту в папку `dist/`
+* `npm run preview` — локальний попередній перегляд зібраного проєкту
