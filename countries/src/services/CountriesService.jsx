@@ -40,22 +40,22 @@ const useCountriesService = () => {
 	};
 
 	const getCountry = async (name) => {
-		const res = await request(`${_apiBase}?names.common=${name}`); 
-    
-		if (!res.data.objects || res.data.objects.length === 0) {
-			throw new Error('Country not found');
-		}
+    const res = await request(`${_apiBase}?names.common=${name}`);
 
-		const exactCountry = res.data.objects.find(
-			item => item.name.toLowerCase() === name.toLowerCase()
-		);
+    if (!res.data.objects || res.data.objects.length === 0) {
+        return null;
+    }
 
-		if (!exactCountry) {
-			throw new Error('Exact country match not found');
-		}
+    const exactCountry = res.data.objects.find(
+        (item) => item.names?.common?.toLowerCase() === name?.toLowerCase()
+    );
 
-		return _transformCountries(exactCountry);
-	};
+    if (!exactCountry) {
+        return null;
+    }
+
+    return _transformCountries(exactCountry);
+};
 
     const _transformCountries = (country) => {
 		return {

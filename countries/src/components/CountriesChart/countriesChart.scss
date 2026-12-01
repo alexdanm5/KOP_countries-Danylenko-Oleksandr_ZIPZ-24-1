@@ -1,0 +1,34 @@
+.countriesChart {
+    margin: 20px 10px 0;
+    padding: 20px;
+    border-radius: 20px;
+    border: 1px solid #e7e6e2;
+    background: #fffefb;
+    box-shadow: 0 6px 24px 0 rgba(38, 35, 52, 0.04);
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    &__title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #22242d;
+    }
+
+    &__controls {
+        display: flex;
+        gap: 8px;
+    }
+
+    &__empty {
+        text-align: center;
+        padding: 40px 0;
+        color: #747580;
+    }
+}
